@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "media-buyer-marketplace",
+  "description": "Suite MediaBuyer Samurai — router cross-platform + Meta Ads end-to-end (orchestrator, strategy, creative plan, data analyst). Multi-agent con handoff.",
+  "owner": {
+    "name": "Daniele Rosati",
+    "email": "samurai.insider@gmail.com",
+    "url": "https://github.com/SamuraiFunnel"
+  },
+  "plugins": [
+    {
+      "name": "media-buyer-agent",
+      "description": "Suite MediaBuyer Samurai — router cross-platform + Meta Ads end-to-end (orchestrator, strategy, creative plan, data analyst). Multi-agent con handoff.",
+      "source": "./",
+      "category": "marketing",
+      "tags": ["media-buying", "meta-ads", "samurai", "marketing"]
+    }
+  ]
+}

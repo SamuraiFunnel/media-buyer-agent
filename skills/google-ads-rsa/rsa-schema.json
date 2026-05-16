@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Google Ads RSA Schema",
+  "description": "Schema canonico per Responsive Search Ads Google Ads",
+  "type": "object",
+  "required": ["rsa_id", "ad_group", "headlines", "descriptions", "final_url"],
+  "properties": {
+    "rsa_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "ad_group": {"type": "string"},
+    "headlines": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "properties": {
+          "text": {"type": "string", "minLength": 1, "maxLength": 30},
+          "char": {"type": "integer", "minimum": 1, "maximum": 30},
+          "category": {
+            "type": "string",
+            "enum": ["benefit", "keyword", "social-proof", "urgency", "features", "brand"]
+          },
+          "pinned": {"type": ["integer", "null"], "minimum": 1, "maximum": 3}
+        }
+      }
+    },
+    "descriptions": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "properties": {
+          "text": {"type": "string", "minLength": 1, "maxLength": 90},
+          "char": {"type": "integer", "minimum": 1, "maximum": 90},
+          "category": {
+            "type": "string",
+            "enum": ["benefit", "features", "cta", "disclaimer"]
+          }
+        }
+      }
+    },
+    "path_1": {"type": "string", "maxLength": 15},
+    "path_2": {"type": "string", "maxLength": 15},
+    "final_url": {"type": "string", "format": "uri"},
+    "ad_strength_predicted": {
+      "type": "string",
+      "enum": ["Poor", "Average", "Good", "Excellent"]
+    }
+  }
+}

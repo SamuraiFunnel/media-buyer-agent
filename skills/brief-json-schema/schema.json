@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Samurai Creative Brief",
+  "description": "Schema canonico per brief creativo prodotto da MediaBuyer/creative-brief-writer",
+  "type": "object",
+  "required": ["brief_id", "client", "campaign", "angle", "hook", "body", "cta", "format", "target_audience", "ab_variants", "delivery"],
+  "properties": {
+    "brief_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Slug univoco (kebab-case)"
+    },
+    "client": {"type": "string"},
+    "campaign": {"type": "string"},
+    "angle": {
+      "type": "string",
+      "enum": ["transformation", "scarcity", "authority", "social-proof", "fear-of-missing-out", "curiosity", "problem-agitation", "before-after"]
+    },
+    "hook": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 200,
+      "description": "Primi 3 secondi del video o headline static"
+    },
+    "body": {
+      "type": "string",
+      "minLength": 50,
+      "description": "Storia / argomentazione centrale"
+    },
+    "cta": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 30
+    },
+    "format": {
+      "type": "string",
+      "enum": ["video_9_16", "video_1_1", "video_16_9", "static_1_1", "static_9_16", "carousel"]
+    },
+    "target_audience": {
+      "type": "object",
+      "required": ["criteria"],
+      "properties": {
+        "audience_id": {"type": "string"},
+        "criteria": {"type": "object"}
+      }
+    },
+    "proof_points": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Numeri/testimonianze/social proof. Vuoto se nessuno disponibile."
+    },
+    "ab_variants": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["variant_id", "hook_alt"],
+        "properties": {
+          "variant_id": {"type": "string", "pattern": "^[A-Z]$"},
+          "hook_alt": {"type": "string", "minLength": 5, "maxLength": 200}
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "required": ["owner_agent", "output_path"],
+      "properties": {
+        "owner_agent": {
+          "type": "string",
+          "enum": ["video-editor", "image-gen", "carousel-builder"]
+        },
+        "deadline": {"type": "string", "format": "date"},
+        "output_path": {
+          "type": "string",
+          "pattern": "^Progetti/.+/Progetti/.+/11\\.MarketingContent/.+/_output/"
+        }
+      }
+    },
+    "expert_consultations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "persona": {"type": "string"},
+          "input": {"type": "string"}
+        }
+      }
+    }
+  }
+}
